@@ -3,13 +3,30 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script>
+      // Start a reload at the hero before the browser restores the previous scene.
+      const navigationEntry = performance.getEntriesByType('navigation')[0]
+      if (navigationEntry ? navigationEntry.type === 'reload' : performance.navigation?.type === 1) {
+        const previousMode = history.scrollRestoration
+        history.scrollRestoration = 'manual'
+        if (location.hash) history.replaceState(history.state, '', location.pathname + location.search)
+        // Chrome may apply the saved offset during layout and again at pageshow.
+        const resetHero = () => window.scrollTo(0, 0)
+        window.addEventListener('scroll', resetHero, {capture: true, passive: true})
+        window.addEventListener('pageshow', () => requestAnimationFrame(() => {
+          window.removeEventListener('scroll', resetHero, true)
+          resetHero()
+          history.scrollRestoration = previousMode
+        }), {once: true})
+      }
+    </script>
     <meta name="theme-color" content="#0b0b0e" />
     <title>نیکا | دستیار هوش مصنوعی منابع انسانی</title>
     <meta name="description" content="با نیکا مصاحبه‌های اولیه، یادداشت‌های جلسات و درخواست‌های روزانهٔ کارکنان را مدیریت کنید." />
     <link rel="icon" type="image/svg+xml" href="/nikaai/images/brand/app-icon-bridge-on-dark.svg" />
     <link rel="apple-touch-icon" href="/nikaai/images/brand/app-icon-bridge-on-dark-180.png" />
     <link rel="preload" as="image" href="/nikaai/images/nika-sheet.png" />
-    <script type="module" crossorigin src="/nikaai/assets/index-CLY7Okru.js"></script>
+    <script type="module" crossorigin src="/nikaai/assets/index-sEOM9w7N.js"></script>
     <link rel="stylesheet" crossorigin href="/nikaai/assets/index-f3S2pW76.css">
   </head>
   <body id="top">
