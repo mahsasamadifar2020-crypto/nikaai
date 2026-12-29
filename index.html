@@ -3,65 +3,81 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <script>
-      // Start a reload at the hero before the browser restores the previous scene.
-      const navigationEntry = performance.getEntriesByType('navigation')[0]
-      if (navigationEntry ? navigationEntry.type === 'reload' : performance.navigation?.type === 1) {
-        const previousMode = history.scrollRestoration
-        history.scrollRestoration = 'manual'
-        if (location.hash) history.replaceState(history.state, '', location.pathname + location.search)
-        // Chrome may apply the saved offset during layout and again at pageshow.
-        const resetHero = () => window.scrollTo(0, 0)
-        window.addEventListener('scroll', resetHero, {capture: true, passive: true})
-        window.addEventListener('pageshow', () => requestAnimationFrame(() => {
-          window.removeEventListener('scroll', resetHero, true)
-          resetHero()
-          history.scrollRestoration = previousMode
-        }), {once: true})
-      }
-    </script>
     <meta name="theme-color" content="#0b0b0e" />
-    <title>نیکا | دستیار هوش مصنوعی منابع انسانی</title>
-    <meta name="description" content="با نیکا مصاحبه‌های اولیه، یادداشت‌های جلسات و درخواست‌های روزانهٔ کارکنان را مدیریت کنید." />
-    <link rel="icon" type="image/svg+xml" href="/nikaai/images/brand/app-icon-bridge-on-dark.svg" />
-    <link rel="apple-touch-icon" href="/nikaai/images/brand/app-icon-bridge-on-dark-180.png" />
-    <link rel="preload" as="image" href="/nikaai/images/nika-sheet.png" />
-    <script type="module" crossorigin src="/nikaai/assets/index-sEOM9w7N.js"></script>
-    <link rel="stylesheet" crossorigin href="/nikaai/assets/index-f3S2pW76.css">
+    <title>نیکا | هوش مصنوعی برای منابع انسانی</title>
+    <meta name="description" content="با نیکا مصاحبه‌های استخدامی برگزار کنید، جلسه با مخاطبانتان را به نیکا بسپارید و تحلیل بگیرید، درخواست‌های کارکنان را پیگیری کنید و قراردادها را برای امضا بفرستید." />
+    <link rel="icon" type="image/svg+xml" href="/images/brand/app-icon-bridge-on-dark.svg" />
+    <link rel="apple-touch-icon" href="/images/brand/app-icon-bridge-on-dark-180.png" />
+    <link rel="preload" as="image" href="/images/nika-sheet.png" />
+    <script>try { if (localStorage.getItem('nika-theme') === 'light') document.documentElement.dataset.theme = 'light' } catch {}</script>
+    <script type="module" crossorigin src="/assets/index-5JQ9GAu1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/style-C709Rirz.js">
+    <link rel="stylesheet" crossorigin href="/assets/style-5kauI3lJ.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-jpe-U-L0.css">
   </head>
   <body id="top">
     <div class="curtain" aria-hidden="true">
-      <img class="load-wordmark" src="/nikaai/images/brand/nika-bridge-on-dark.svg" width="441" height="182" alt="">
-      <div class="loader-logo"><img src="/nikaai/images/brand/ni-loop-on-dark.svg" width="200" height="200" alt=""></div>
-      <div class="load-headline">دستیار هوش مصنوعی<br>منابع انسانی</div>
+      <img class="load-wordmark" src="/images/brand/nika-bridge-on-dark.svg" width="441" height="182" alt="">
+      <div class="loader-logo"><img src="/images/brand/ni-loop-on-dark.svg" width="200" height="200" alt=""></div>
+      <div class="load-headline">نیکا، پلتفرم <span class="accent">هوشمند</span><br>منابع انسانی</div>
       <div class="progress" dir="ltr">۰٪</div>
     </div>
     <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <filter id="plate-alpha" color-interpolation-filters="sRGB">
+        <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  6 6 9 0 -.16" />
+      </filter>
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" /></symbol>
-      <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
-      <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+      <symbol id="icon-interview" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3"/><circle cx="12" cy="8" r="2"/><path d="M8 14c0-3.5 8-3.5 8 0M8 18h8"/></symbol>
+      <symbol id="icon-chat" viewBox="0 0 24 24"><path d="M20 11.5a7.8 7.8 0 0 1-8 7.5 9 9 0 0 1-2.7-.4L5 20l1-3.5a7 7 0 0 1-2-5A7.8 7.8 0 0 1 12 4a7.8 7.8 0 0 1 8 7.5Z"/><path d="M8.5 12h7"/></symbol>
+      <symbol id="icon-signature" viewBox="0 0 24 24"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6M7 8h4M7 17l2-2 2 2 2-1M14 13l-3 .5.5-3L19 3a1.77 1.77 0 0 1 2.5 2.5z"/></symbol>
+      <symbol id="icon-meeting" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19v-1a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v1m2-13a3 3 0 0 1 0 6m4 7v-1a4 4 0 0 0-3-3.9"/></symbol>
     </svg>
     <a class="skip" href="#services">رفتن به معرفی سرویس‌ها</a>
     <header class="header">
-      <div class="brand-nav">
-        <a class="glass home" aria-label="نیکا، بازگشت به ابتدا" href="#top">
-          <img class="on-dark-mark" src="/nikaai/images/brand/ni-bridge-on-dark.svg" width="182" height="182" alt="">
-          <img class="on-light-mark" src="/nikaai/images/brand/ni-bridge-on-light.svg" width="182" height="182" alt="">
-        </a>
-        <button class="glass menu-toggle" aria-expanded="false" aria-controls="menu"><span class="bars"></span><span class="menu-label">منو</span></button>
+  <nav class="brand-nav" aria-label="ناوبری اصلی">
+    <a class="home" href="#top" aria-label="نیکا، صفحهٔ اصلی">
+      <img class="on-dark" src="/images/brand/ni-bridge-on-dark.svg" width="182" height="182" alt="">
+      <img class="on-light" src="/images/brand/ni-bridge-on-light.svg" width="182" height="182" alt="">
+    </a>
+    <div class="services-nav">
+      <button class="services-toggle" aria-expanded="false" aria-controls="menu">سرویس‌های نیکا <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="menu" id="menu" inert>
+        <a href="#interview">مصاحبه نیکا</a>
+        <a href="#chat">دستیار منابع انسانی نیکا</a>
+        <a href="#meeting">میت ایجنت نیکا</a>
+        <a href="#signature">امضای دیجیتال نیکا</a>
       </div>
-      <div class="demo-nav">
-        <a class="credit" href="https://hrbox.ir/" target="_blank" rel="noopener"><span>با پشتوانهٔ <bdi>HRBOX</bdi></span><i>✳</i></a>
-        <a class="demo" href="https://nika.hrbox.ir/" target="_blank" rel="noopener">درخواست دمو</a>
-      </div>
-      <nav class="menu" id="menu" aria-label="منوی اصلی" inert>
-        <a href="#top">دربارهٔ نیکا<svg><use href="#arrow" /></svg></a>
-        <a href="#interview">نحوهٔ کار<svg><use href="#arrow" /></svg></a>
-        <a href="#services">سرویس‌های نیکا<svg><use href="#arrow" /></svg></a>
-        <a href="#faq">پرسش‌های متداول<svg><use href="#arrow" /></svg></a>
-        <a href="#contact">درخواست دمو<svg><use href="#arrow" /></svg></a>
-      </nav>
-    </header>
+    </div>
+    <a class="pricing-link" href="#pricing">تعرفه‌ها</a>
+    <a class="about-link" href="#about">درباره ما</a>
+  </nav>
+  <div class="demo-nav">
+    <a class="credit" href="https://hrbox.ir/" target="_blank" rel="noopener"><span>با پشتوانهٔ <bdi>HRBOX</bdi></span><i>✳</i></a>
+    <button class="icon-button language" type="button" disabled title="تغییر زبان به‌زودی" aria-label="تغییر زبان، به‌زودی">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+    </button>
+    <button class="icon-button theme-toggle" type="button" aria-label="تغییر تم">
+      <svg class="on-dark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      <svg class="on-light" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14.2A9 9 0 0 1 9.8 3.3a9 9 0 1 0 10.9 10.9Z"/></svg>
+    </button>
+    <a class="demo" href="get-nika.html">شروع استفاده</a>
+  </div>
+</header>
+
+    <nav class="rail" aria-label="بخش‌های صفحه">
+      <a href="#top" aria-label="نیکا" aria-current="true"></a>
+      <a href="#interview" aria-label="مصاحبه"></a>
+      <a href="#evaluation" aria-label="گزارش و ارزیابی"></a>
+      <a href="#chat" aria-label="دستیار هوشمند منابع انسانی نیکا"></a>
+      <a href="#meeting" aria-label="میت ایجنت نیکا"></a>
+      <a href="#signature" aria-label="امضای دیجیتال نیکا"></a>
+      <a href="#services" aria-label="سرویس‌های نیکا"></a>
+      <a href="#pricing" aria-label="تعرفه‌ها"></a>
+      <a href="#about" aria-label="دربارهٔ نیکا"></a>
+      <a href="#faq" aria-label="پرسش‌های متداول"></a>
+      <a href="#contact" aria-label="مشاوره"></a>
+      <a href="#footer" aria-label="پاورقی"></a>
+    </nav>
     <main>
       <section id="story" aria-label="معرفی نیکا">
         <div class="stage">
@@ -72,78 +88,235 @@
           <div class="intro">
             <div class="intro-copy">
               <div class="ticker" aria-hidden="true">
-                <div class="track"><span>مصاحبه</span><span>ارزیابی</span><span>جلسه</span><span>دستیار منابع انسانی</span></div>
+                <div class="track"><span>مصاحبه</span><span>دستیار منابع انسانی</span><span>امضای دیجیتال</span><span>میت ایجنت نیکا</span></div>
               </div>
-              <h1>دستیار هوش مصنوعی<br>منابع انسانی</h1>
-              <p>از مصاحبه با کارجو تا پیگیری<br class="wide"> درخواست‌های روزانهٔ کارکنان، با نیکا.</p>
+              <h1>نیکا، پلتفرم <span class="accent">هوشمند</span><br>منابع انسانی</h1>
+              <p>از پاسخگویی هوشمند تا اجرای فرآیندهای منابع انسانی.</p>
             </div>
             <div class="lockup" dir="ltr">
-              <img class="wordmark" src="/nikaai/images/brand/Nika-reveal-on-dark.svg" width="450" height="200" alt="نیکا">
-              <a class="explore glass" href="#interview" dir="rtl">آشنایی با نیکا <i><svg><use href="#arrow"/></svg></i></a>
+              <img class="wordmark" src="/images/brand/Nika-reveal-on-dark.svg" width="450" height="200" alt="نیکا">
+              <a class="explore glass start" href="get-nika.html" dir="rtl">شروع استفاده <i><svg><use href="#arrow"/></svg></i></a>
             </div>
           </div>
           <div class="story-copy" inert>
-            <nav class="steps" aria-label="مرحله‌های آشنایی با نیکا">
-              <button data-step="0" aria-label="مرحله ۱، مصاحبه"><span>مرحله </span>۰۱</button>
-              <button data-step="1" aria-label="مرحله ۲، نتیجهٔ مصاحبه"><span>مرحله </span>۰۲</button>
-              <button data-step="2" aria-label="مرحله ۳، یادداشت جلسه"><span>مرحله </span>۰۳</button>
-              <button data-step="3" aria-label="مرحله ۴، گفت‌وگو با نیکا"><span>مرحله </span>۰۴</button>
+            <nav class="steps" aria-label="سرویس‌های نیکا">
+              <button data-step="0" aria-label="سرویس ۱، مصاحبه"><span>سرویس </span>۰۱</button>
+              <button data-step="1" aria-label="سرویس ۲، نتیجهٔ مصاحبه"><span>سرویس </span>۰۲</button>
+              <button data-step="2" aria-label="سرویس ۳، دستیار هوشمند منابع انسانی نیکا"><span>سرویس </span>۰۳</button>
+              <button data-step="3" aria-label="سرویس ۴، میت ایجنت نیکا"><span>سرویس </span>۰۴</button>
+              <button data-step="4" aria-label="سرویس ۵، امضای دیجیتال نیکا"><span>سرویس </span>۰۵</button>
             </nav>
             <div class="captions" aria-live="polite">
-              <div class="caption"><h2>مصاحبه با نیکا</h2><p>نیکا از کارجو می‌پرسد چطور به اعتراض مشتری رسیدگی می‌کند.</p><span class="sr-only">پاسخ کارجو این است که اول گوش می‌دهد و تا حل مشکل پیگیری می‌کند.</span></div>
-              <div class="caption"><h2>نتیجهٔ مصاحبه</h2><p>امتیاز کارجو را کنار رزومه‌اش ببینید و برای مرحلهٔ بعد تصمیم بگیرید.</p><span class="sr-only">در این نمونه، کارجوی دوم دو سال سابقهٔ پشتیبانی دارد و امتیاز ۸ از ۱۰ گرفته است.</span></div>
-              <div class="caption"><h2>یادداشت‌های جلسه</h2><p>نیکا تصمیم‌ها و کارهای بعدی تیم را در طول جلسه یادداشت می‌کند.</p><span class="sr-only">بررسی رزومه‌های تیم پشتیبانی و ارسال فهرست نهایی تا سه‌شنبه.</span></div>
-              <div class="caption"><h2>گفت‌وگو با نیکا</h2><p>برای ثبت درخواست مرخصی در HRBOX، کافی است به نیکا پیام بدهید.</p><span class="sr-only">در این نمونه، کارمند برای فردا از ۹ تا ۱۱ صبح مرخصی می‌خواهد و نیکا ثبت درخواست را تأیید می‌کند.</span></div>
+              <div class="caption"><h2>مصاحبه با <span class="accent">نیکا</span></h2><p>نیکا با هر کارجو گفت‌وگو می‌کنه و ارزیابی رو برات آماده می‌کنه، فرصت‌ها و معیارها رو به راحتی تعیین کن.</p><span class="sr-only">نیکا از کارجو می‌پرسد چطور به اعتراض مشتری رسیدگی می‌کند. پاسخ کارجو این است که اول گوش می‌دهد و تا حل مشکل پیگیری می‌کند. پس از پایان مصاحبه، نیکا در گزارش نمونه به آرمان رضایی امتیاز ۸۰ درصد می‌دهد. نقطهٔ قوت او گوش دادن و پیگیری است. زمان پاسخ بعدی به مشتری روشن نیست. نیکا پیشنهاد می‌کند بپرسید «تا حل مشکل، چطور مشتری را در جریان می‌گذارید؟»</span></div>
+              <div class="caption"><h2>گزارش و <span class="accent">ارزیابی</span></h2><p>نیکا تمام کارجویان رو ارزیابی می‌کنه و طبق معیار شما می‌سنجه!</p><span class="sr-only">آرمان رضایی با دو سال سابقهٔ پشتیبانی، برای پیگیری مشکل مشتری امتیاز نمونهٔ ۸ از ۱۰ گرفته است. تصمیم نهایی با تیم جذب است.</span></div>
+              <div class="caption"><h2>دستیار هوشمند منابع انسانی <span class="accent">نیکا</span></h2><p>دستیار درخواست تو رو توی <bdi>HRBOX</bdi> ثبت می‌کنه و وضعیتش رو همون‌جا نشونت می‌ده.</p><span class="sr-only">در این نمونه، کارمند برای فردا از ۹ تا ۱۱ صبح مرخصی می‌خواهد و نیکا ثبت درخواست را تأیید می‌کند.</span></div>
+              <div class="caption"><h2>میت ایجنت <span class="accent">نیکا</span></h2><p>نیکا به‌جای شما با مخاطبتان جلسه می‌گذارد، خواسته‌هایتان را مطرح می‌کند و پس از شنیدن پاسخ‌ها، تحلیلش را به شما می‌دهد.</p><span class="sr-only">در این نمونه نیکا از کارشناس پشتیبانی علت تأخیر را می‌پرسد. تماس‌های ظهر بیشتر است و یک نفر پاسخ می‌دهد. نیکا پیشنهاد می‌کند شیفت ظهر تقویت شود.</span></div>
+              <div class="caption"><h2>امضای دیجیتال <span class="accent">نیکا</span></h2><p>نیکا قبل از امضا، تعهدات کارفرما، مبلغ پرداختی و زمان اجرای قرارداد رو برات مشخص می‌کنه.</p><span class="sr-only">در نمونهٔ قرارداد پیمانکاری، کارفرما اطلاعات و مدارک لازم را به پیمانکار می‌دهد. مبلغ قرارداد ۱۸۰ میلیون تومان و زمان اجرا از ۱ تا ۳۰ مهر است. در پایان، امضا پایین برگه ظاهر می‌شود.</span></div>
             </div>
           </div>
-          <div class="minutes" aria-hidden="true">
-            <div class="minutes-label"><span class="rec"></span>یادداشت جلسه <span class="levels"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
-            <div class="minute"><span>بررسی رزومه‌های تیم پشتیبانی</span></div>
-            <div class="minute"><span>ارسال فهرست نهایی تا سه‌شنبه</span></div>
+          <div class="meeting-demo" aria-hidden="true">
+            <div class="meeting-label"><span class="rec"></span>جلسه با تیم پشتیبانی<span class="levels"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+            <div class="exchange"><b>نیکا</b>چرا مشتری‌ها معطل می‌شوند؟</div>
+            <div class="exchange"><b>کارشناس</b>ظهرها تماس زیاد است و من تنها هستم.</div>
+            <div class="exchange"><b>تحلیل نیکا</b>در ساعت اوج تماس، نیرو کم است.</div>
+            <div class="exchange"><b>پیشنهاد</b>ظهرها یک نفر دیگر پاسخ‌گو باشد.</div>
           </div>
-          <button type="button" class="view glass" aria-haspopup="dialog" inert><svg><use href="#expand" /></svg>نمایش بزرگ‌تر</button>
-          <nav class="rail" aria-label="بخش‌های صفحه">
-            <a href="#top" aria-label="نیکا" aria-current="true"></a>
-            <a href="#interview" aria-label="مصاحبه"></a>
-            <a href="#evaluation" aria-label="نتیجهٔ مصاحبه"></a>
-            <a href="#meeting" aria-label="یادداشت جلسه"></a>
-            <a href="#chat" aria-label="گفت‌وگو با نیکا"></a>
-            <a href="#services" aria-label="سرویس‌ها"></a>
-          </nav>
         </div>
-        <div id="interview" class="mark"></div><div id="evaluation" class="mark"></div><div id="meeting" class="mark"></div><div id="chat" class="mark"></div>
+        <div id="interview" class="mark"></div><div id="evaluation" class="mark"></div><div id="chat" class="mark"></div><div id="meeting" class="mark"></div><div id="signature" class="mark"></div>
       </section>
-      <section id="services" class="paper">
-        <div class="eyebrow"><img src="/nikaai/images/brand/ni-bridge-on-light.svg" width="182" height="182" alt=""> سرویس‌های نیکا</div>
+      <section id="services" class="paper chapter">
         <div class="section-grid">
-          <h2>یک روز کاری<br>با نیکا</h2>
-          <div class="rows">
-            <details open name="service"><summary>مصاحبه</summary><p>برای موقعیت شغلی موردنظرتان معیار تعیین کنید. نیکا مصاحبهٔ اولیه را انجام می‌دهد و نتیجه را در کنار رزومهٔ هر کارجو می‌گذارد.</p><a href="#interview">دیدن نمونه <svg><use href="#arrow"/></svg></a></details>
-            <details name="service"><summary>جلسه</summary><p>گفت‌وگو را پیش ببرید و یادداشت‌برداری را به نیکا بسپارید. تصمیم‌های جلسه و کارهایی که باید پیگیری شوند، برای تیم ثبت می‌شوند.</p><a href="#meeting">دیدن نمونه <svg><use href="#arrow"/></svg></a></details>
-            <details name="service"><summary>دستیار منابع انسانی</summary><p>همکارانتان می‌توانند با یک پیام به نیکا، درخواست مرخصی یا مأموریتشان را در HRBOX ثبت کنند.</p><a href="#chat">دیدن نمونه <svg><use href="#arrow"/></svg></a></details>
+          <div>
+            <div class="eyebrow"><img src="/images/brand/ni-bridge-on-dark.svg" width="182" height="182" alt=""> سرویس‌های نیکا</div>
+            <h2>یک روز کاری<br><span class="accent">با نیکا</span></h2>
+          </div>
+          <div class="service-showcase">
+            <div role="tablist" aria-label="نیکا چطور کار می‌کند؟">
+              <button type="button" role="tab" id="tab-interview" aria-controls="panel-interview" aria-selected="true" tabindex="0"><svg aria-hidden="true"><use href="#icon-interview"/></svg>مصاحبه</button>
+              <button type="button" role="tab" id="tab-chat" aria-controls="panel-chat" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="#icon-chat"/></svg>دستیار منابع انسانی</button>
+              <button type="button" role="tab" id="tab-signature" aria-controls="panel-signature" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="#icon-signature"/></svg>امضای دیجیتال</button>
+              <button type="button" role="tab" id="tab-meeting" aria-controls="panel-meeting" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="#icon-meeting"/></svg>میت ایجنت</button>
+            </div>
+            <div role="tabpanel" id="panel-interview" aria-labelledby="tab-interview">
+              <h3>برگزاری هوشمند مصاحبه‌های سازمانی</h3>
+              <p>ایجنت نیکا می‌تونه انواع مصاحبه‌های سازمانی مثل استخدام، خروج، استعدادیابی و غیره رو انجام بده و تحلیلش رو به شما نمایش بده.</p>
+              <div class="service-video"></div>
+            </div>
+            <div role="tabpanel" id="panel-chat" aria-labelledby="tab-chat" hidden>
+              <h3>هوشمندسازی فرایندهای منابع انسانی سازمان</h3>
+              <p>هر درخواستی رو می‌تونی با ایجنت نیکا مطرح کنی تا در سریع‌ترین زمان ممکن برات انجامش بده.</p>
+              <div class="service-video"></div>
+            </div>
+            <div role="tabpanel" id="panel-signature" aria-labelledby="tab-signature" hidden>
+              <h3>هوشمندسازی قراردادهای سازمانی</h3>
+              <p>نیکا می‌تونه تمامی قراردادهای سازمانتون رو بررسی و تحلیل کنه و براتون مدیریتش کنه.</p>
+              <div class="service-video"></div>
+            </div>
+            <div role="tabpanel" id="panel-meeting" aria-labelledby="tab-meeting" hidden>
+              <h3>برگزاری و تحلیل جلسه با میت ایجنت نیکا</h3>
+              <p>نیکا خواسته‌های شما را با مخاطب مطرح می‌کند، پاسخ‌هایش را می‌شنود و نتیجهٔ گفت‌وگو را برایتان تحلیل می‌کند.</p>
+              <div class="service-video"></div>
+            </div>
           </div>
         </div>
       </section>
-      <section id="faq" class="paper">
-        <div class="eyebrow"><img src="/nikaai/images/brand/ni-bridge-on-light.svg" width="182" height="182" alt=""> راهنما</div>
+      <section id="pricing" class="paper chapter" aria-labelledby="pricing-title">
         <div class="section-grid">
-          <h2>پرسش‌های<br>متداول</h2>
-          <div class="rows">
-            <details><summary>چه کسی دربارهٔ استخدام تصمیم می‌گیرد؟</summary><p>نیکا اطلاعات و ارزیابی اولیه را در اختیار شما می‌گذارد. انتخاب افراد و تصمیم نهایی با تیم جذب شماست.</p></details>
-            <details><summary>نیکا چه ارتباطی با HRBOX دارد؟</summary><p>نیکا با پشتوانهٔ سامانهٔ مدیریت منابع انسانی HRBOX توسعه یافته است. کارکنان سازمان‌هایی که از این سامانه استفاده می‌کنند می‌توانند از طریق نیکا به خدمات آن دسترسی داشته باشند.</p><a href="https://hrbox.ir/" target="_blank" rel="noopener">آشنایی با HRBOX <svg><use href="#arrow"/></svg></a></details>
-            <details><summary>چطور نمونهٔ سرویس‌ها را ببینیم؟</summary><p>می‌توانید پیش‌نمایش مصاحبه را با داده‌های نمونه ببینید یا برای آشنایی با سرویس‌های متناسب با تیم خودتان درخواست دمو بدهید.</p><a href="https://nika.hrbox.ir/" target="_blank" rel="noopener">درخواست دمو <svg><use href="#arrow"/></svg></a></details>
+          <div class="rate-intro">
+            <div class="eyebrow"><img src="/images/brand/ni-bridge-on-dark.svg" width="182" height="182" alt=""> پلن‌های نیکا</div>
+            <h2 id="pricing-title">تعرفه‌ها</h2>
+            <p>سرویس موردنظرت رو انتخاب کن و امکانات پلن رایگان و پیشرفته رو کنار هم ببین.</p>
+            <small>قیمت‌ها و تفکیک امکانات فعلاً پیشنهادی‌اند.</small>
+          </div>
+          <div class="rate-slider">
+            <div class="rate-tabs" role="tablist" aria-label="تعرفهٔ سرویس‌ها" aria-orientation="vertical"><button type="button" role="tab" id="rate-tab-interview" aria-controls="rate-panel-interview" aria-selected="true" tabindex="0">
+        <svg aria-hidden="true"><use href="#icon-interview"/></svg>مصاحبه
+      </button><button type="button" role="tab" id="rate-tab-chat" aria-controls="rate-panel-chat" aria-selected="false" tabindex="-1">
+        <svg aria-hidden="true"><use href="#icon-chat"/></svg>دستیار منابع انسانی
+      </button><button type="button" role="tab" id="rate-tab-meeting" aria-controls="rate-panel-meeting" aria-selected="false" tabindex="-1">
+        <svg aria-hidden="true"><use href="#icon-meeting"/></svg>میت ایجنت
+      </button><button type="button" role="tab" id="rate-tab-signature" aria-controls="rate-panel-signature" aria-selected="false" tabindex="-1">
+        <svg aria-hidden="true"><use href="#icon-signature"/></svg>امضای دیجیتال
+      </button></div>
+      <div class="rate-panels"><div id="rate-panel-interview" role="tabpanel" aria-labelledby="rate-tab-interview" >
+    <h3>تعرفهٔ مصاحبه نیکا</h3>
+    <table aria-label="مقایسهٔ پلن‌های مصاحبه نیکا">
+      <thead><tr>
+        <th scope="col">امکانات</th>
+        <th scope="col">رایگان</th>
+        <th scope="col">پیشرفته<strong>۴٬۹۰۰٬۰۰۰</strong><small>تومان در ماه</small></th>
+      </tr></thead>
+      <tbody><tr><th scope="row">آشنایی با پنل جذب و پروندهٔ کارجو</th><td><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg><span class="sr-only">دارد</span></td><td><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg><span class="sr-only">دارد</span></td></tr><tr><th scope="row">دریافت رزومه از منابع استخدامی مختلف</th><td><span aria-hidden="true">–</span><span class="sr-only">ندارد</span></td><td><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg><span class="sr-only">دارد</span></td></tr><tr><th scope="row">بررسی رزومه و اجرای مصاحبهٔ هوش مصنوعی</th><td><span aria-hidden="true">–</span><span class="sr-only">ندارد</span></td><td><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg><span class="sr-only">دارد</span></td></tr><tr><th scope="row">تعریف معیار ارزیابی و دریافت گزارش امتیاز</th><td><span aria-hidden="true">–</span><span class="sr-only">ندارد</span></td><td><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg><span class="sr-only">دارد</span></td></tr></tbody>
+    </table>
+    
+  </div><div id="rate-panel-chat" role="tabpanel" aria-labelledby="rate-tab-chat" inert>
+    <h3>تعرفهٔ دستیار منابع انسانی نیکا</h3>
+    <table aria-label="مقایسهٔ پلن‌های دستیار منابع انسانی نیکا">
+      <thead><tr>
+        <th scope="col">امکانات</th>
+        <th scope="col">رایگان</th>
+        <th scope="col">پیشرفته<strong>۲٬۹۰۰٬۰۰۰</strong><small>تومان در ماه</small></th>
+      </tr></thead>
+      <tbody><tr><th scope="row">آشنایی با محیط گفت‌وگو و نمونهٔ درخواست‌ها</th><td><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg><span class="sr-only">دارد</span></td><td><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg><span class="sr-only">دارد</span></td></tr><tr><th scope="row">ثبت و پیگیری مرخصی در سامانهٔ سازمان</th><td><span aria-hidden="true">–</span><span class="sr-only">ندارد</span></td><td><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg><span class="sr-only">دارد</span></td></tr><tr><th scope="row">بررسی، ثبت و درخواست اصلاح تردد</th><td><span aria-hidden="true">–</span><span class="sr-only">ندارد</span></td><td><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg><span class="sr-only">دارد</span></td></tr><tr><th scope="row">اجرای فرایندهای فعال سازمان براساس دسترسی</th><td><span aria-hidden="true">–</span><span class="sr-only">ندارد</span></td><td><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg><span class="sr-only">دارد</span></td></tr></tbody>
+    </table>
+    
+  </div><div id="rate-panel-meeting" role="tabpanel" aria-labelledby="rate-tab-meeting" inert>
+    <h3>تعرفهٔ میت ایجنت نیکا</h3>
+    <table aria-label="مقایسهٔ پلن‌های میت ایجنت نیکا">
+      <thead><tr>
+        <th scope="col">امکانات</th>
+        <th scope="col">رایگان</th>
+        <th scope="col">پیشرفته<strong>۳٬۹۰۰٬۰۰۰</strong><small>تومان در ماه</small></th>
+      </tr></thead>
+      <tbody><tr><th scope="row">مشاهدهٔ نمونهٔ جلسه و گزارش تحلیلی</th><td><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg><span class="sr-only">دارد</span></td><td><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg><span class="sr-only">دارد</span></td></tr><tr><th scope="row">تعیین هدف جلسه، مخاطب و خواسته‌ها</th><td><span aria-hidden="true">–</span><span class="sr-only">ندارد</span></td><td><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg><span class="sr-only">دارد</span></td></tr><tr><th scope="row">برگزاری جلسه و شنیدن پاسخ‌های مخاطب</th><td><span aria-hidden="true">–</span><span class="sr-only">ندارد</span></td><td><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg><span class="sr-only">دارد</span></td></tr><tr><th scope="row">تحلیل پاسخ‌ها و پیشنهاد اقدام بعدی</th><td><span aria-hidden="true">–</span><span class="sr-only">ندارد</span></td><td><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg><span class="sr-only">دارد</span></td></tr></tbody>
+    </table>
+    
+  </div><div id="rate-panel-signature" role="tabpanel" aria-labelledby="rate-tab-signature" inert>
+    <h3>تعرفهٔ امضای دیجیتال نیکا</h3>
+    <table aria-label="مقایسهٔ پلن‌های امضای دیجیتال نیکا">
+      <thead><tr>
+        <th scope="col">امکانات</th>
+        <th scope="col">رایگان</th>
+        <th scope="col">پیشرفته<strong>۶٬۹۰۰٬۰۰۰</strong><small>تومان در ماه</small></th>
+      </tr></thead>
+      <tbody><tr><th scope="row">مدیریت و ارسال سند</th><td><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg><span class="sr-only">دارد</span></td><td><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg><span class="sr-only">دارد</span></td></tr><tr><th scope="row">پیگیری وضعیت و گزارش امضا</th><td><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg><span class="sr-only">دارد</span></td><td><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg><span class="sr-only">دارد</span></td></tr><tr><th scope="row">آرشیو و جست‌وجوی اسناد</th><td><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg><span class="sr-only">دارد</span></td><td><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg><span class="sr-only">دارد</span></td></tr><tr><th scope="row">تحلیل و استخراج اطلاعات با هوش مصنوعی</th><td><span aria-hidden="true">–</span><span class="sr-only">ندارد</span></td><td><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg><span class="sr-only">دارد</span></td></tr><tr><th scope="row">تشخیص متن (OCR)</th><td><span aria-hidden="true">–</span><span class="sr-only">ندارد</span></td><td><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg><span class="sr-only">دارد</span></td></tr><tr><th scope="row">مدیریت تعهدها و یادآورها</th><td><span aria-hidden="true">–</span><span class="sr-only">ندارد</span></td><td><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg><span class="sr-only">دارد</span></td></tr><tr><th scope="row">اتصال از طریق API</th><td><span aria-hidden="true">–</span><span class="sr-only">ندارد</span></td><td><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg><span class="sr-only">دارد</span></td></tr></tbody>
+    </table>
+    <p class="rate-fees">جدا از اشتراک، هر ارسال سند ۲۴٬۵۰۰ و هر گواهی امضا ۳۷٬۰۰۰ تومان است.</p>
+  </div></div>
+            <div class="rate-controls">
+              <button type="button" class="icon-button" aria-label="سرویس قبلی"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+              <span class="rate-count" aria-live="polite" aria-atomic="true"></span>
+              <button type="button" class="icon-button" aria-label="سرویس بعدی"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            </div>
           </div>
         </div>
       </section>
-      <footer id="contact">
-        <div><h2>نیکا برای تیم شما<br>چه کاری می‌کند؟</h2>
-          <a class="explore glass" target="_blank" rel="noopener" href="https://nika.hrbox.ir/">درخواست دمو <i><svg><use href="#arrow"/></svg></i></a></div>
-        <div class="bottom"><img src="/nikaai/images/brand/nika-bridge-on-dark.svg" width="441" height="182" alt="نیکا"><a href="#top">بازگشت به بالا <svg><use href="#arrow"/></svg></a></div>
-      </footer>
+      <section id="about" class="paper chapter" aria-labelledby="about-title">
+        <div class="section-grid">
+          <div class="origin-media">
+            <div class="eyebrow"><img src="/images/brand/ni-bridge-on-dark.svg" alt=""> دربارهٔ نیکا</div>
+            <button type="button" class="origin-film" aria-label="پخش ویدیوی از HRBOX تا نیکا">
+              <video width="1920" height="640" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M7 4 20 12 7 20Z"/><path class="pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+            </button>
+          </div>
+          <div class="origin">
+            <h2 id="about-title">از HRBOX <span class="accent">تا نیکا</span></h2>
+            <p>داستان نیکا از HRBOX شروع شد. در HRBOX فرایندهای منابع انسانی را دیجیتالی کردیم. با نیکا قدم بعدی را برداشتیم تا هوش مصنوعی بخشی از کارهای روزانهٔ تیم‌ها را انجام دهد.</p>
+            <p>وقتی نیکا پاسخ‌های مصاحبه را ارزیابی می‌کند، با مخاطبانتان جلسه می‌گذارد، درخواست‌های کارکنان را ثبت می‌کند و سررسید قراردادها را یادآوری می‌کند، تیم شما وقت بیشتری برای گفت‌وگو با کارکنان و تصمیم‌گیری دارد.</p>
+            <a href="https://hrbox.ir/">آشنایی با HRBOX <svg><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+      </section>
+      <section id="faq" class="paper chapter">
+        <div class="eyebrow"><img src="/images/brand/ni-bridge-on-dark.svg" width="182" height="182" alt=""> راهنما</div>
+        <div class="section-grid">
+          <h2>پرسش‌های<br><span class="accent">متداول</span></h2>
+          <div class="rows">
+            <details><summary>آیا امکان ایجاد سرویس اختصاصی در راستای هوشمندسازی سایر دغدغه‌ها را دارید؟</summary><p>بله، داریم.</p></details>
+            <details><summary>چه کسی معیارهای ارزیابی را تعیین می‌کند؟</summary><p>تیم جذب، سؤال‌ها و معیارهای امتیازدهی را مشخص می‌کند. تصمیم نهایی استخدام هم با همین تیم است.</p></details>
+            <details><summary>دستیار نیکا چه کارهایی انجام می‌دهد؟</summary><p>بسته به دسترسی شما در HRBOX، می‌توانید درخواست مرخصی یا مأموریت بدهید، ساعت تردد را اصلاح کنید و وضعیت درخواست را ببینید. ثبت درخواست به معنی تأیید آن نیست.</p></details>
+            <details><summary>نیکا چطور در پیگیری تعهدهای قرارداد کمک می‌کند؟</summary><p>در پلن پیشرفته، نیکا بندهای مهم، تعهدها و سررسیدهای قرارداد را مشخص می‌کند. برای هر تعهد می‌توانید یادآور تنظیم کنید.</p></details>
+            <details><summary>خروجی میت ایجنت نیکا چیست؟</summary><p>نیکا پاسخ‌های مخاطب را در ارتباط با هدف جلسه تحلیل می‌کند. مثلاً اگر بخواهید علت تأخیر در پاسخ‌گویی را بدانید، گزارش نشان می‌دهد تیم چه مانعی را مطرح کرده و چه تغییری می‌تواند به رفع آن کمک کند.</p></details>
+            <details><summary>چطور کار با نیکا را شروع کنم؟</summary><p>از <a href="get-nika.html">صفحهٔ شروع استفاده</a> وارد نسخهٔ وب شوید. برای راه‌اندازی در سازمانتان با <a href="https://hrbox.ir/contact/">تیم HRBOX</a> تماس بگیرید.</p></details>
+          </div>
+        </div>
+      </section>
+      <section id="contact" class="chapter">
+        <div class="consult">
+          <h2>آیا نیاز به <span class="accent">مشاور هوشمندسازی</span> در سایر فرایندهای سازمانتان را دارید؟</h2>
+          <a class="explore glass" target="_blank" rel="noopener" href="https://hrbox.ir/contact/">تماس با ما <i><svg><use href="#arrow"/></svg></i></a>
+        </div>
+      </section>
     </main>
-    <dialog aria-label="نمای بزرگ نمایشگر">
-      <button class="close glass" aria-label="بستن"><svg><use href="#close"/></svg></button>
-      <div class="zoom-box"><button class="zoom" aria-label="بزرگ‌نمایی تصویر" aria-pressed="false"><canvas role="img"></canvas></button></div>
-    </dialog>
+    <div id="footer" class="chapter">
+      <footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#top"><img class="brand-type" src="/images/brand/nika-bridge-on-dark.svg" alt="نیکا" width="441" height="182"></a>
+      <p>نیکا با کمک هوش مصنوعی، فرایندهای منابع انسانی سازمانتون رو هوشمند می‌کنه؛ از برگزاری مصاحبه و جلسه تا مدیریت قراردادها و انجام کارهای روزمرهٔ منابع انسانی.</p>
+      <a class="glass footer-support" href="tel:90002018">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h3l2 5-2.5 2.5a15 15 0 0 0 6 6L16 14l5 2v3a2 2 0 0 1-2.2 2C10.7 20 4 13.3 3 5.2A2 2 0 0 1 5 3Z"/></svg>
+        تماس با پشتیبانی
+      </a>
+    </div>
+    <nav aria-label="خدمات نیکا">
+      <h2>خدمات نیکا</h2>
+      <a href="interview.html">مصاحبه نیکا</a>
+      <a href="nika-hr.html">دستیار منابع انسانی نیکا</a>
+      <a href="meeting.html">میت ایجنت نیکا</a>
+      <a href="e-sign.html">امضای دیجیتال نیکا</a>
+    </nav>
+    <nav aria-label="دسترسی سریع">
+      <h2>دسترسی سریع</h2>
+      <a href="#top">صفحهٔ اصلی</a>
+      <a href="get-nika.html">شروع استفاده</a>
+      <a href="#pricing">تعرفه‌ها</a>
+      <a href="#faq">پرسش‌های متداول</a>
+      <a href="https://hrbox.ir/contact/">تماس با ما</a>
+    </nav>
+    <div class="footer-social">
+      <h2>فضای مجازی</h2>
+      <div>
+        <span role="link" aria-disabled="true" aria-label="اینستاگرام"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span>
+        <span role="link" aria-disabled="true" aria-label="تلگرام"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></span>
+        <span role="link" aria-disabled="true" aria-label="واتس‌اپ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
+        <span role="link" aria-disabled="true" aria-label="لینکدین"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M2 0h20a2 2 0 0 1 2 2v20a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2ZM5.34 3.25a2.07 2.07 0 1 0 0 4.14 2.07 2.07 0 0 0 0-4.14ZM3.55 8.93h3.58v11.52H3.55ZM9.37 8.93h3.43v1.57h.05a3.77 3.77 0 0 1 3.39-1.86c3.62 0 4.29 2.38 4.29 5.49v6.32h-3.57v-5.6c0-1.34-.03-3.08-1.87-3.08-1.88 0-2.16 1.47-2.16 2.98v5.7H9.37Z"/></svg></span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <a class="attribution" href="https://hrbox.ir/" target="_blank" rel="noopener">
+      نیکا، قدرت‌گرفته از
+      <img class="on-dark" src="/images/brand/hrbox-dark.png" alt="HRBOX">
+      <img class="on-light" src="/images/brand/hrbox-light.png" alt="HRBOX">
+    </a>
+    <span>© نیکا</span>
+    <a class="back-top icon-button" href="#top" aria-label="بازگشت به بالا"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </div>
+</footer>
+
+    </div>
+
   </body>
 </html>
